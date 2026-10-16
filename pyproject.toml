@@ -1,0 +1,55 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "race"
+version = "0.1.0"
+description = "RACE: context-efficient coding system for small models on large codebases"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "RACE" }]
+keywords = ["ai", "coding-agent", "context", "retrieval"]
+dependencies = [
+  "typer>=0.9",
+  "pydantic>=2.0",
+  "rich>=13.0",
+]
+authors-note = "Python 3.12 recommended; 3.10+ supported and tested on 3.13."
+
+[project.optional-dependencies]
+test = ["pytest>=8.0"]
+embeddings = []
+mcp = []
+all = []
+
+[project.scripts]
+race = "race.cli.main:app"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/race"]
+
+[tool.hatch.build]
+artifacts = []
+
+[[tool.hatch.build.targets.sdist]]
+include = ["src/race", "README.md", "LICENSE", "pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+src = ["src"]
+exclude = ["tests/fixtures"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+ignore = ["E501", "E741"]
+
+[tool.mypy]
+python_version = "3.10"
+ignore_missing_imports = true
